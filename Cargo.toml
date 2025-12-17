@@ -1,0 +1,21 @@
+[package]
+name = "cosmic-ext-applet-ups-status"
+version = "0.1.0"
+edition = "2021"
+license = "GPL-3.0-only"
+
+[dependencies]
+tracing = "0.1"
+tracing-subscriber = { version = "0.3", features = ["fmt", "env-filter"] }
+tracing-journald = "0.3"
+tokio = { version = "1", features = ["sync", "process", "io-util", "macros"] }
+serde = "1"
+anyhow = "1"
+
+[dependencies.libcosmic]
+git = "https://github.com/pop-os/libcosmic"
+default-features = false
+features = ["applet", "tokio", "wayland"]
+
+[patch."https://github.com/smithay/client-toolkit.git"]
+sctk = { package = "smithay-client-toolkit", version = "=0.19.2" }
